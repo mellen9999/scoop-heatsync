@@ -1,0 +1,27 @@
+{
+    "version": "0.15.1",
+    "description": "heat-sorted live multichat in the terminal: twitch, kick and youtube (read-only)",
+    "homepage": "https://heatsync.org",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/mellen9999/heatsync-tui/releases/download/v0.15.1/heatsync-tui-x86_64-windows.exe#/heatsync-tui.exe",
+            "hash": "77a9ec59a1183cbe648dc8c3c0b385d4e2c90632e385c6e972ab9372f6c5206f"
+        }
+    },
+    "bin": "heatsync-tui.exe",
+    "checkver": {
+        "github": "https://github.com/mellen9999/heatsync-tui"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/mellen9999/heatsync-tui/releases/download/v$version/heatsync-tui-x86_64-windows.exe#/heatsync-tui.exe",
+                "hash": {
+                    "url": "https://github.com/mellen9999/heatsync-tui/releases/download/v$version/SHA256SUMS",
+                    "regex": "$sha256\\s+heatsync-tui-x86_64-windows\\.exe"
+                }
+            }
+        }
+    }
+}
