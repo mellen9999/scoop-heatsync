@@ -1,6 +1,6 @@
 {
     "version": "0.15.1",
-    "description": "heat-sorted live multichat in the terminal: twitch, kick and youtube (read-only)",
+    "description": "live multichat in the terminal: twitch, kick and youtube, real emotes, vim keys",
     "homepage": "https://heatsync.org",
     "license": "MIT",
     "architecture": {
