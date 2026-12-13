@@ -1,0 +1,29 @@
+# every manifest's download matches its hash, and heatsync-tui runs and says the manifest's version
+name: test
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  manifests:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          foreach ($f in Get-ChildItem bucket/*.json) {
+            $m = Get-Content $f -Raw | ConvertFrom-Json
+            $a = $m.architecture.'64bit'
+            $exe = $f.BaseName + '.exe'
+            Invoke-WebRequest ($a.url -replace '#.*$', '') -OutFile $exe
+            $got = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLower()
+            if ($got -ne $a.hash.ToLower()) { throw "$($f.Name): the download is $got, the manifest says $($a.hash)" }
+            "$($f.Name) $($m.version): hash ok"
+          }
+          $v = (Get-Content bucket/heatsync-tui.json -Raw | ConvertFrom-Json).version
+          $out = (& .\heatsync-tui.exe --version) -join ' '
+          if ($out -notmatch [regex]::Escape($v)) { throw "heatsync-tui.exe says '$out', the manifest says $v" }
+          "heatsync-tui: $out"

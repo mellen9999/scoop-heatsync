@@ -22,4 +22,4 @@ update: `scoop update heatsync-tui` (or `scoop update *`)
 
 ## maintainers
 
-`checkver` + `autoupdate` read new github releases, hash from the release's `SHA256SUMS`. to bump by hand: `scoop checkver heatsync-tui -u` (scoop's `bin/checkver.ps1`).
+`heatsync-tui.json` is written by heatsync-tui's `packaging/taps.sh` at each release (`sh packaging/taps.sh push`). `checkver` + `autoupdate` still work for a bump by hand: `scoop checkver heatsync-tui -u`. every push runs `.github/workflows/test.yml`: each manifest's download is checked against its hash, and heatsync-tui must run and say its version.
