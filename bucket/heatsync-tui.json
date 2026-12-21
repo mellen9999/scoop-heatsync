@@ -1,12 +1,12 @@
 {
-    "version": "0.20.10",
+    "version": "0.20.11",
     "description": "live multichat in the terminal: twitch, kick and youtube, real emotes, vim keys",
     "homepage": "https://heatsync.org",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/mellen9999/heatsync-tui/releases/download/v0.20.10/heatsync-tui-x86_64-windows.exe#/heatsync-tui.exe",
-            "hash": "b8ddbd40eb36bca0df8ce7819bef3368f0fa20d3551ff3b480a47dafe6550aff"
+            "url": "https://github.com/mellen9999/heatsync-tui/releases/download/v0.20.11/heatsync-tui-x86_64-windows.exe#/heatsync-tui.exe",
+            "hash": "ff42c647f1a71cf73da25560567e618d429564c6d9d9c2cd33236e4a16882292"
         }
     },
     "bin": "heatsync-tui.exe",
