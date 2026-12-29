@@ -1,13 +1,13 @@
 {
-    "version": "0.4.85",
+    "version": "0.4.86",
     "description": "twitch, kick and youtube chat in one native window, with heatsync emotes",
     "homepage": "https://heatsync.org",
     "license": "MIT",
     "notes": "the app updates itself in place (the up-arrow on its tab bar); scoop uninstall removes it. settings live in %APPDATA%\\heatsync-chat.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/mellen9999/heatsync-chat/releases/download/v0.4.85/heatsync-chat-x86_64-windows.exe#/heatsync-chat.exe",
-            "hash": "612b32250be94e99166038090da3d1646920b45369e07c22c6f66ea0873848cc"
+            "url": "https://github.com/mellen9999/heatsync-chat/releases/download/v0.4.86/heatsync-chat-x86_64-windows.exe#/heatsync-chat.exe",
+            "hash": "f48eab5b8cf19e24010690cf9408d2efc01c062bdb7183f08f3787c19b8420d6"
         }
     },
     "bin": "heatsync-chat.exe",
